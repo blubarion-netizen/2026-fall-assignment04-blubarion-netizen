@@ -21,6 +21,8 @@ from django.urls import path, include
 urlpatterns = [
     path("admin/", admin.site.urls),
     # STUDENT TODO: Add djoser urls here
+    path("v1/auth/", include("djoser.urls")),
+    path("v1/auth/", include("djoser.urls.authtoken")),
 
     # STUDENT TODO: include project_management app urls here
 
