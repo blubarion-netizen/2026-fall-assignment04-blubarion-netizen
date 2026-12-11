@@ -134,5 +134,10 @@ AUTH_USER_MODEL = 'core.CustomUser'
 
 # STUDENT TODO: Add REST framework settings below
 
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.TokenAuthentication",
+    ],
+}
 
 # STUDENT TODO: Add djoser authentication settings below
