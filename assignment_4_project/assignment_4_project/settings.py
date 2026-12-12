@@ -141,3 +141,13 @@ REST_FRAMEWORK = {
 }
 
 # STUDENT TODO: Add djoser authentication settings below
+
+DJOSER = {
+    "USER_ID_FIELD": "username",
+    "USER_CREATE_PASSWORD_RETYPE": False,
+    "SERIALIZERS": {
+        "user_create": "core.serializers.CustomUserCreateSerializer",
+        "user": "core.serializers.CustomUserSerializer",
+        "current_user": "core.serializers.CustomUserSerializer",
+    },
+}
