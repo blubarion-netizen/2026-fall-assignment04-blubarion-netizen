@@ -24,6 +24,7 @@ class Command(BaseCommand):
             description="Develop and release a new mobile app for our e-commerce platform.",
             start_date=date(2025, 2, 1),
             end_date=date(2025, 6, 1),
+            
         )
         # STUDENT TODO: Create a third project
         # create a variable called project3 and assign it to a new Project object with the following details:
@@ -31,10 +32,25 @@ class Command(BaseCommand):
         # description: "Migrate legacy customer data to the new CRM system."
         # start_date: March 1, 2025
         # end_date: May 15, 2025
-
+        
+        project3 = Project.objects.create(
+            name="CRM Migration",
+            description="Migrate customer data to the new CRM system.",
+            start_date=date(2025, 3, 1),
+            end_date=date(2025, 6, 30),
+        )
+        
 
         # Add Tasks for each project
         Task.objects.bulk_create([
+            Task(
+                project=project3,
+                title="Import data into CRM",
+                description="Load the cleaned data into the new CRM system and verify integrity.",
+                assigned_to="Ian Thompson",
+                status="Not Started",
+                due_date=date(2025, 5, 1),
+            ),
             # STUDENT TODO: Create a third task for project3
             # create a Task object with the following details:
             # project: project3
